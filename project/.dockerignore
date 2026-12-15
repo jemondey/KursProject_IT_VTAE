@@ -1,0 +1,12 @@
+**/.git
+**/.gitignore
+**/node_modules
+**/target
+**/dist
+**/.idea
+**/.vscode
+**/*.iml
+**/.DS_Store
+**/npm-debug.log*
+**/Dockerfile*
+compose.yaml
