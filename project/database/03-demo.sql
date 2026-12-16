@@ -1,5 +1,4 @@
 -- Демонстрационные данные, без пользователей с открытыми паролями.
-TRUNCATE TABLE game_genres, games RESTART IDENTITY CASCADE;
 SET client_encoding = 'UTF8';
 INSERT INTO genres (name) VALUES ('Strategy'), ('Action'), ('Indie'), ('Horror'), ('RPG') ON CONFLICT DO NOTHING;
 INSERT INTO games (title, description, price, date_of_release, developer, publisher, published, discount_percent, minimum_requirements, recommended_requirements)
@@ -38,3 +37,48 @@ SELECT g.game_id, ge.genre_id FROM games g JOIN genres ge ON (g.title, ge.name) 
  ('Shadow Protocol','Action')
 ) ON CONFLICT DO NOTHING;
 
+
+UPDATE games SET cover_url='/covers/cyberpunk-2077.png' WHERE title='Cyberpunk 2077' AND (cover_url IS NULL OR cover_url='' OR cover_url LIKE 'https://example.com/%');
+INSERT INTO screenshots(game_id,image_url) SELECT g.game_id,'/covers/cyberpunk-2077-scene.png' FROM games g WHERE g.title='Cyberpunk 2077' AND NOT EXISTS (SELECT 1 FROM screenshots sc WHERE sc.game_id=g.game_id);
+
+UPDATE games SET cover_url='/covers/northern-lights.png' WHERE title='Northern Lights' AND (cover_url IS NULL OR cover_url='' OR cover_url LIKE 'https://example.com/%');
+INSERT INTO screenshots(game_id,image_url) SELECT g.game_id,'/covers/northern-lights-scene.png' FROM games g WHERE g.title='Northern Lights' AND NOT EXISTS (SELECT 1 FROM screenshots sc WHERE sc.game_id=g.game_id);
+
+UPDATE games SET cover_url='/covers/orbit-station.png' WHERE title='Orbit Station' AND (cover_url IS NULL OR cover_url='' OR cover_url LIKE 'https://example.com/%');
+INSERT INTO screenshots(game_id,image_url) SELECT g.game_id,'/covers/orbit-station-scene.png' FROM games g WHERE g.title='Orbit Station' AND NOT EXISTS (SELECT 1 FROM screenshots sc WHERE sc.game_id=g.game_id);
+
+UPDATE games SET cover_url='/covers/silent-forest.png' WHERE title='Silent Forest' AND (cover_url IS NULL OR cover_url='' OR cover_url LIKE 'https://example.com/%');
+INSERT INTO screenshots(game_id,image_url) SELECT g.game_id,'/covers/silent-forest-scene.png' FROM games g WHERE g.title='Silent Forest' AND NOT EXISTS (SELECT 1 FROM screenshots sc WHERE sc.game_id=g.game_id);
+
+UPDATE games SET cover_url='/covers/city-builder.png' WHERE title='City Builder' AND (cover_url IS NULL OR cover_url='' OR cover_url LIKE 'https://example.com/%');
+INSERT INTO screenshots(game_id,image_url) SELECT g.game_id,'/covers/city-builder-scene.png' FROM games g WHERE g.title='City Builder' AND NOT EXISTS (SELECT 1 FROM screenshots sc WHERE sc.game_id=g.game_id);
+
+UPDATE games SET cover_url='/covers/starfall-odyssey.png' WHERE title='Starfall Odyssey' AND (cover_url IS NULL OR cover_url='' OR cover_url LIKE 'https://example.com/%');
+INSERT INTO screenshots(game_id,image_url) SELECT g.game_id,'/covers/starfall-odyssey-scene.png' FROM games g WHERE g.title='Starfall Odyssey' AND NOT EXISTS (SELECT 1 FROM screenshots sc WHERE sc.game_id=g.game_id);
+
+UPDATE games SET cover_url='/covers/dark-depths.png' WHERE title='Dark Depths' AND (cover_url IS NULL OR cover_url='' OR cover_url LIKE 'https://example.com/%');
+INSERT INTO screenshots(game_id,image_url) SELECT g.game_id,'/covers/dark-depths-scene.png' FROM games g WHERE g.title='Dark Depths' AND NOT EXISTS (SELECT 1 FROM screenshots sc WHERE sc.game_id=g.game_id);
+
+UPDATE games SET cover_url='/covers/kingdom-tactics.png' WHERE title='Kingdom Tactics' AND (cover_url IS NULL OR cover_url='' OR cover_url LIKE 'https://example.com/%');
+INSERT INTO screenshots(game_id,image_url) SELECT g.game_id,'/covers/kingdom-tactics-scene.png' FROM games g WHERE g.title='Kingdom Tactics' AND NOT EXISTS (SELECT 1 FROM screenshots sc WHERE sc.game_id=g.game_id);
+
+UPDATE games SET cover_url='/covers/neon-runner.png' WHERE title='Neon Runner' AND (cover_url IS NULL OR cover_url='' OR cover_url LIKE 'https://example.com/%');
+INSERT INTO screenshots(game_id,image_url) SELECT g.game_id,'/covers/neon-runner-scene.png' FROM games g WHERE g.title='Neon Runner' AND NOT EXISTS (SELECT 1 FROM screenshots sc WHERE sc.game_id=g.game_id);
+
+UPDATE games SET cover_url='/covers/mystic-grove.png' WHERE title='Mystic Grove' AND (cover_url IS NULL OR cover_url='' OR cover_url LIKE 'https://example.com/%');
+INSERT INTO screenshots(game_id,image_url) SELECT g.game_id,'/covers/mystic-grove-scene.png' FROM games g WHERE g.title='Mystic Grove' AND NOT EXISTS (SELECT 1 FROM screenshots sc WHERE sc.game_id=g.game_id);
+
+UPDATE games SET cover_url='/covers/iron-legion.png' WHERE title='Iron Legion' AND (cover_url IS NULL OR cover_url='' OR cover_url LIKE 'https://example.com/%');
+INSERT INTO screenshots(game_id,image_url) SELECT g.game_id,'/covers/iron-legion-scene.png' FROM games g WHERE g.title='Iron Legion' AND NOT EXISTS (SELECT 1 FROM screenshots sc WHERE sc.game_id=g.game_id);
+
+UPDATE games SET cover_url='/covers/frostbound.png' WHERE title='Frostbound' AND (cover_url IS NULL OR cover_url='' OR cover_url LIKE 'https://example.com/%');
+INSERT INTO screenshots(game_id,image_url) SELECT g.game_id,'/covers/frostbound-scene.png' FROM games g WHERE g.title='Frostbound' AND NOT EXISTS (SELECT 1 FROM screenshots sc WHERE sc.game_id=g.game_id);
+
+UPDATE games SET cover_url='/covers/trade-empire.png' WHERE title='Trade Empire' AND (cover_url IS NULL OR cover_url='' OR cover_url LIKE 'https://example.com/%');
+INSERT INTO screenshots(game_id,image_url) SELECT g.game_id,'/covers/trade-empire-scene.png' FROM games g WHERE g.title='Trade Empire' AND NOT EXISTS (SELECT 1 FROM screenshots sc WHERE sc.game_id=g.game_id);
+
+UPDATE games SET cover_url='/covers/pixel-quest.png' WHERE title='Pixel Quest' AND (cover_url IS NULL OR cover_url='' OR cover_url LIKE 'https://example.com/%');
+INSERT INTO screenshots(game_id,image_url) SELECT g.game_id,'/covers/pixel-quest-scene.png' FROM games g WHERE g.title='Pixel Quest' AND NOT EXISTS (SELECT 1 FROM screenshots sc WHERE sc.game_id=g.game_id);
+
+UPDATE games SET cover_url='/covers/shadow-protocol.png' WHERE title='Shadow Protocol' AND (cover_url IS NULL OR cover_url='' OR cover_url LIKE 'https://example.com/%');
+INSERT INTO screenshots(game_id,image_url) SELECT g.game_id,'/covers/shadow-protocol-scene.png' FROM games g WHERE g.title='Shadow Protocol' AND NOT EXISTS (SELECT 1 FROM screenshots sc WHERE sc.game_id=g.game_id);
