@@ -22,5 +22,5 @@ public class GameController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Неверный диапазон цены");
         return service.catalog(search, genre, min, max, discount, sort);
     }
-    @GetMapping("/games/{id}") public Map<String, Object> detail(@PathVariable Integer id) { return service.detail(id); }
+    @GetMapping("/games/{id}") public Map<String, Object> detail(@PathVariable Integer id,java.security.Principal p) { return service.detail(id,p==null?null:p.getName()); }
 }

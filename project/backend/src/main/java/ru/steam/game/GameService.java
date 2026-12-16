@@ -57,12 +57,17 @@ public class GameService {
     }
 
     @Transactional(readOnly = true)
-    public Map<String, Object> detail(Integer id) {
-        Game game = games.findByIdAndPublishedTrue(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Игра не найдена"));
+    public Map<String, Object> detail(Integer id, String email) {
+        Game game = games.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Игра не найдена"));
+        boolean owned = email != null && Boolean.TRUE.equals(db.queryForObject("SELECT EXISTS(SELECT 1 FROM library_items l JOIN users u ON u.user_id=l.user_id WHERE l.game_id=? AND u.email=?)",Boolean.class,id,email));
+        if(!game.published && !owned) throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Игра не найдена");
         var result = new LinkedHashMap<String, Object>();
         result.put("game", view(game));
+        result.put("published",game.published);
+        result.put("owned",owned);
+        result.put("wished",email != null && Boolean.TRUE.equals(db.queryForObject("SELECT EXISTS(SELECT 1 FROM wishlist w JOIN users u ON u.user_id=w.user_id WHERE w.game_id=? AND u.email=?)",Boolean.class,id,email)));
         result.put("screenshots", db.queryForList("SELECT image_url FROM screenshots WHERE game_id=? ORDER BY screenshot_id", String.class, id));
-        var reviews = db.queryForList("SELECT u.nickname, r.text_content AS text, r.recommended, r.created_at FROM reviews r JOIN users u ON u.user_id=r.user_id WHERE r.game_id=? ORDER BY r.created_at DESC", id);
+        var reviews = db.queryForList("SELECT u.nickname, u.user_id AS \"userId\", r.text_content AS text, r.recommended, r.created_at FROM reviews r JOIN users u ON u.user_id=r.user_id WHERE r.game_id=? ORDER BY r.created_at DESC", id);
         result.put("reviews", reviews);
         long recommended = reviews.stream().filter(r -> Boolean.TRUE.equals(r.get("recommended"))).count();
         result.put("rating", reviews.isEmpty() ? null : Math.round(100.0 * recommended / reviews.size()));
