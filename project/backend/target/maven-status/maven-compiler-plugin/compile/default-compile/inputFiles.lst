@@ -1,0 +1,14 @@
+C:\Users\jemondey\Desktop\steam-web\backend\src\main\java\ru\steam\cart\CartController.java
+C:\Users\jemondey\Desktop\steam-web\backend\src\main\java\ru\steam\config\ApiErrors.java
+C:\Users\jemondey\Desktop\steam-web\backend\src\main\java\ru\steam\config\SecurityConfig.java
+C:\Users\jemondey\Desktop\steam-web\backend\src\main\java\ru\steam\game\Game.java
+C:\Users\jemondey\Desktop\steam-web\backend\src\main\java\ru\steam\game\GameController.java
+C:\Users\jemondey\Desktop\steam-web\backend\src\main\java\ru\steam\game\GameRepository.java
+C:\Users\jemondey\Desktop\steam-web\backend\src\main\java\ru\steam\game\GameService.java
+C:\Users\jemondey\Desktop\steam-web\backend\src\main\java\ru\steam\game\Genre.java
+C:\Users\jemondey\Desktop\steam-web\backend\src\main\java\ru\steam\game\GenreRepository.java
+C:\Users\jemondey\Desktop\steam-web\backend\src\main\java\ru\steam\SteamApplication.java
+C:\Users\jemondey\Desktop\steam-web\backend\src\main\java\ru\steam\user\AccountService.java
+C:\Users\jemondey\Desktop\steam-web\backend\src\main\java\ru\steam\user\AuthController.java
+C:\Users\jemondey\Desktop\steam-web\backend\src\main\java\ru\steam\user\UserAccount.java
+C:\Users\jemondey\Desktop\steam-web\backend\src\main\java\ru\steam\user\UserRepository.java
