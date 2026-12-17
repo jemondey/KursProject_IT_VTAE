@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
 import { api } from './api';
 import { money } from './format';
+import { Picture } from './Shared';
 
 export function Cover({ game, large = false }) {
-  return <div className={`cover ${large ? 'large-cover' : ''}`} role="img" aria-label={`Место для обложки: ${game.title}`}>
-    <span>Обложка игры</span>
-  </div>;
+  return <Picture src={game.coverUrl} alt={game.title} kind={large?'large-cover':'cover'}/>;
 }
 export function Price({game}) { return <div className="price">{game.discountPercent > 0 && <><span className="discount">−{game.discountPercent}%</span><s>{money(game.originalPrice)}</s></>}<strong>{money(game.price)}</strong></div>; }
 export default function Catalog() {
@@ -32,7 +31,7 @@ export default function Catalog() {
       <label>Цена от<input type="number" min="0" step="0.01" placeholder="0" value={filters.min} onChange={e=>update('min',e.target.value)}/></label>
       <label>Цена до<input type="number" min="0" step="0.01" placeholder="Любая" value={filters.max} onChange={e=>update('max',e.target.value)}/></label>
       <label>Сортировка<select value={filters.sort} onChange={e=>update('sort',e.target.value)}><option value="title">По названию</option><option value="priceAsc">Сначала дешевле</option><option value="priceDesc">Сначала дороже</option><option value="release">По дате выхода</option><option value="popular">По популярности</option></select></label>
-      <label className="check"><input type="checkbox" checked={filters.discount} onChange={e=>update('discount',e.target.checked)}/> Со скидкой</label><button>Применить</button>
+      <label className="check"><input type="checkbox" checked={filters.discount} onChange={e=>update('discount',e.target.checked)}/> Со скидкой</label><button>Применить</button><button type="button" className="secondary" onClick={()=>{const initial={search:'',genre:'',min:'',max:'',discount:false,sort:'title'};setFilters(initial);setApplied(initial)}}>Сбросить</button>
     </form>
     {error ? <p className="notice error" role="alert">{error}</p> : loading ? <p>Загрузка каталога…</p> : games.length===0 ? <p className="panel">Ничего не найдено</p> : <div className="game-grid">{games.map(game=><a className="game-card" key={game.id} href={`#/games/${game.id}`}><Cover game={game}/><div className="card-info"><span className="muted">{game.genres.join(' · ') || 'Без жанра'}</span><h3>{game.title}</h3><p>{game.description}</p><Price game={game}/></div></a>)}</div>}
     </section>

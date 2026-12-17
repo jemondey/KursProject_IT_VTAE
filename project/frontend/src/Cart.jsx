@@ -1,11 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { api } from './api';
 import { money } from './format';
+import { useData, Loading, Feedback, Picture } from './Shared';
 export default function Cart() {
-  const [cart,setCart]=useState(null);
-  const [error,setError]=useState('');
-  const [busy,setBusy]=useState(false);
-  useEffect(()=>{api('/cart').then(setCart).catch(e=>setError(e.message));},[]);
-  async function remove(id) {setBusy(true);setError('');try{await api('/cart/'+id,{method:'DELETE'});setCart(await api('/cart'));}catch(e){setError(e.message);}finally{setBusy(false);}}
-  return <section className="panel"><span className="eyebrow">Магазин</span><h1>Корзина</h1>{error&&<p className="notice error" role="alert">{error}</p>}{!cart ? (!error&&<p>Загрузка…</p>) : cart.items.length===0 ? <p>Корзина пуста. <a href="#/catalog">Перейти в каталог</a></p> : <>{cart.items.map(item=><div className="cart-row" key={item.id}><div className="placeholder cart-cover">Обложка</div><a href={`#/games/${item.id}`}>{item.title}</a><strong>{money(item.price)}</strong><button className="secondary small" disabled={busy} onClick={()=>remove(item.id)}>Удалить</button></div>)}<div className="cart-total">Итого: <strong>{money(cart.total)}</strong></div><p className="muted">Оформление заказа и демонстрационная оплата будут добавлены на следующем этапе.</p><button disabled>Оформить заказ</button></>}</section>;
+  const {data:cart,error,refresh}=useData('/cart');
+  const [actionError,setActionError]=useState(''),[busy,setBusy]=useState(false),[checkout,setCheckout]=useState(false),[success,setSuccess]=useState(true);
+  async function remove(id) {setBusy(true);setActionError('');try{await api('/cart/'+id,{method:'DELETE'});refresh();}catch(e){setActionError(e.message)}finally{setBusy(false)}}
+  async function pay(e) {e.preventDefault();setBusy(true);setActionError('');try{const order=await api('/orders',{method:'POST',body:{success}});window.location.hash='/orders/'+order.id;}catch(e){setActionError(e.message)}finally{setBusy(false)}}
+  return <section className="panel"><h1>Корзина</h1><Feedback error={actionError}/>{!cart?<Loading error={error}/>:cart.items.length===0?<p>Корзина пуста. <a href="#/catalog">Перейти в каталог</a></p>:<>
+    {cart.items.map(item=><div className="cart-row" key={item.id}><Picture src={item.coverUrl} alt={item.title} kind="cart-cover"/><div className="grow"><a href={item.published?'#/games/'+item.id:undefined}>{item.title}</a>{!item.published&&<p className="muted">Снята с продажи</p>}</div><strong>{money(item.price)}</strong><button className="secondary small" disabled={busy} onClick={()=>remove(item.id)}>Удалить</button></div>)}
+    <div className="cart-total">Итого: <strong>{money(cart.total)}</strong></div>
+    {!checkout?<button disabled={busy} onClick={()=>setCheckout(true)}>Оформить заказ</button>:<form className="checkout" onSubmit={pay}><h2>Демонстрационная оплата</h2><p>Реальные деньги не списываются.</p><label>Результат оплаты<select value={String(success)} onChange={e=>setSuccess(e.target.value==='true')}><option value="true">Успех</option><option value="false">Ошибка</option></select></label><div className="actions"><button disabled={busy}>Подтвердить оплату</button><button type="button" disabled={busy} className="secondary" onClick={()=>setCheckout(false)}>Отмена</button></div></form>}
+  </>}</section>;
 }

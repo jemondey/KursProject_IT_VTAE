@@ -70,3 +70,65 @@ footer { border-top: 1px solid #aaa; justify-content: space-between; color: #555
 .profile-layout { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
 .avatar { width: 130px; min-height: 130px; }
 .panel .two-col { margin-top: 16px; }
+
+/* Небольшое оформление: обычный шрифт, нейтральные панели, один акцент. */
+:root { color: #24292f; background: #f3f4f6; }
+.header { background: #29323e; border-color: #29323e; }
+.header a { color: #fff; }
+.header a.button { color: #fff; }
+.brand { font-size: 20px; font-weight: bold; white-space: nowrap; }
+nav a.active { text-decoration: none; border-bottom: 2px solid #fff; }
+.nav { gap: 20px; }
+a { color: #315d82; }
+button,.button { background: #3e617e; border: 1px solid #3e617e; color: white; border-radius: 4px; }
+button:hover:not(:disabled),.button:hover { background:#2d4f6b; }
+.secondary { background: #fff; color: #334155; border-color: #aab4bf; }
+.secondary:hover:not(:disabled),.button.secondary:hover { background:#e4e9ee;color:#263545; }
+.panel,.filters,.game-card { background:#fff; border:1px solid #d5d9de; border-radius:6px; }
+.game-card { color:#24292f; overflow:hidden; }
+.game-card:hover { border-color:#7492ad; }
+input,select,textarea { font:inherit; border:1px solid #b5bdc6; border-radius:4px; padding:8px; width:100%; min-width:0; color:#24292f; background:#fff; }
+textarea { resize:vertical; }
+input[type=checkbox] { width:auto; }
+.slide { background:#f4f6f8; border-color:#d5d9de; border-radius:5px; overflow:hidden; color:#24292f; }
+.slide-info p { color:#505761; }
+.picture { display:flex; align-items:center; justify-content:center; background:#dce1e6; border:0; overflow:hidden; padding:0; text-align:center; color:#4b5563; min-width:0; }
+.picture img { width:100%; height:100%; object-fit:cover; display:block; }
+.cover { aspect-ratio:16/9; min-height:0; }
+.large-cover { aspect-ratio:16/9; min-height:0; align-self:start; width:100%; border-radius:5px; }
+.slide .large-cover { align-self:stretch; object-fit:cover; border-radius:0; }
+.screenshot { aspect-ratio:16/9; min-height:0; border-radius:4px; }
+.cart-cover { width:105px; height:65px; min-height:0; flex-shrink:0; border-radius:3px; }
+.avatar { width:115px;height:115px; min-height:0; border-radius:5px;flex-shrink:0; }
+.preview-cover { width:220px; aspect-ratio:16/9; }
+.discount { background:#dcebd8;color:#315d3b;border-color:#c3d7bd;border-radius:3px; }
+.carousel-controls .selected { color:white;background:#2c4257; }
+.notice { background:#e7f2e7;border:1px solid #b4cfb4;border-radius:4px;color:#24512d; }
+.notice.error { background:#fbe9e9;border-color:#dfb7b7;border-style:solid;color:#8b3030; }
+.pre { white-space:pre-wrap;overflow-wrap:anywhere; }
+.form-grid,.checkout,.review-form,.editor { display:grid;gap:12px; }
+.form-grid { max-width:900px; margin:18px 0; }
+.form-grid .two-col { margin:0; }
+.editor,.checkout,.review-form { padding:16px;border:1px solid #d5d9de;background:#f8f9fa;border-radius:5px;margin:12px 0; }
+fieldset { border:1px solid #c7cdd3; padding:12px; min-width:0; }
+.checks,.tabs,.inline-form,.image-row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.check { flex-direction:row;align-items:center; }
+.image-row { margin-bottom:8px;flex-wrap:nowrap; }
+.image-row input { flex:1; }
+.upload { margin:6px 0; }
+.tabs { margin:0 0 16px; }
+.inline-form { align-items:end;margin:12px 0; }
+.table-scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; text-align:left; }
+th,td { border-bottom:1px solid #d5d9de; padding:11px 9px; vertical-align:middle; }
+th { background:#eff1f4; }
+td .actions { margin:0; }
+.grow { flex:1;min-width:120px; }
+.stats > div { background:#f3f5f7;border:1px solid #d5d9de;padding:16px;border-radius:5px;display:grid; }
+.stats strong { font-size:22px; }
+.stats span { font-size:13px;color:#505761; }
+.order-top,.order-item { display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ddd; }
+.order-top strong { font-size:18px; }
+.status { color:#315d3b;background:#e4eee0;padding:4px 8px;border-radius:4px; }
+.back { display:inline-block;margin-bottom:10px; }
+@media (max-width:580px){ .slide .large-cover{aspect-ratio:16/9}.slide-info{padding:12px}.nav{gap:12px}nav{gap:10px}.cart-row{align-items:flex-start}.account{width:100%}.filters label{min-width:120px}.filters .check{min-width:0}.order-top{justify-content:flex-start}.detail-grid .large-cover{min-height:0} }
