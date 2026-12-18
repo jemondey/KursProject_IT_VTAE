@@ -37,8 +37,8 @@ export default function App() {
   else if(page==='/admin')content=admin?<AdminPanel user={user}/>:<p>Нет доступа к панели управления.</p>;
   else content=<section className="panel"><h1>Страница не найдена</h1><a href="#/">В магазин</a></section>;
   const link=(path,label)=><a key={path} className={page===path?'active':''} href={'#'+path}>{label}</a>;
-  return <><header className="header"><div className="nav"><a className="brand" href="#/">Game Store</a><nav>{link('/','Главная')}{link('/catalog','Каталог')}{user?.role!=='Модератор'&&<>{link('/library','Библиотека')}{link('/wishlist','Желаемое')}{link('/cart','Корзина')}</>}{admin&&link('/admin','Управление')}</nav><div className="account">{user?<><a href="#/profile">{user.nickname}</a><button className="small secondary" onClick={logout}>Выйти</button></>:<><a href="#/login">Войти</a><a className="button small" href="#/register">Регистрация</a></>}</div></div></header>
+  return <><header className="header"><div className="nav"><a className="brand" href="#/">GamePort</a><nav>{link('/','Главная')}{link('/catalog','Каталог')}{user?.role!=='Модератор'&&<>{link('/library','Библиотека')}{link('/wishlist','Желаемое')}{link('/cart','Корзина')}</>}{admin&&link('/admin','Управление')}</nav><div className="account">{user?<><a href="#/profile">{user.nickname}</a><button className="small secondary" onClick={logout}>Выйти</button></>:<><a href="#/login">Войти</a><a className="button small" href="#/register">Регистрация</a></>}</div></div></header>
     <main className="container">{error&&<p className="notice error" role="alert">{error}</p>}{ready?content:<p>Загрузка…</p>}</main>
-    <footer><span>Game Store · Учебный проект</span>{client&&<a href="#/orders">История заказов</a>}</footer></>;
+    <footer><span></span>{client&&<a href="#/orders">История заказов</a>}</footer></>;
 }
 function LoginRequired(){return <section className="panel"><h1>Войдите в аккаунт</h1><p>Эта страница доступна после авторизации.</p><a className="button" href="#/login">Войти</a></section>}

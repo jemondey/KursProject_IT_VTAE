@@ -33,8 +33,8 @@ export default function RandomGames() {
   }, [paused, games.length]);
   const game = games[index];
   const move = offset => setIndex(i => (i + offset + games.length) % games.length);
-  return <section className="panel carousel" aria-label="Случайные игры">
-    <div className="section-title"><h1>Случайные игры</h1>{game && <span className="muted">{index + 1} / {games.length}</span>}</div>
+  return <section className="panel carousel" aria-label="Поиграйте сегодня!">
+    <div className="section-title"><h1>Вам может понравиться</h1>{game && <span className="muted">{index + 1} / {games.length}</span>}</div>
     {loading ? <p>Загрузка игр…</p> : error ? <p role="alert">{error}</p> : !game ? <p>В магазине пока нет игр.</p> : <>
       <div className="carousel-row">
         <button type="button" aria-label="Предыдущая игра" disabled={games.length < 2} onClick={() => move(-1)}>‹</button>
