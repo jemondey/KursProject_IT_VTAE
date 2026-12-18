@@ -65,3 +65,38 @@ $env:ADMIN_EMAIL="admin@example.com"
 $env:ADMIN_PASSWORD="ваш пароль"
 python tests/smoke_api.py
 ```
+
+## 5. Логи, команды, PgAdmin
+
+Очистка портов
+```
+net stop winnat
+
+net start winnat
+```
+
+Таблица через Docker
+```
+docker exec -it project-db-1 psql -U steam -d steam -c "SELECT * FROM <TABLE_NAME>>;"
+```
+
+Настройка PgAdmin сервера
+```
+Server Name:    steam-local
+Host name/address:  127.0.0.1
+Port:	5432
+Database:	steam
+User:	steam
+Password:	steam_dev
+```
+
+Вывод логов
+```
+ALTER SYSTEM SET log_statement = 'all';
+
+SELECT pg_reload_conf();
+```
+
+```
+docker logs -f project-db-1
+```
