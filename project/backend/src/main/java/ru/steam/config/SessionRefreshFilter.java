@@ -10,7 +10,6 @@ import org.springframework.security.core.userdetails.*;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import java.io.IOException;
 
-// При каждом запросе берём актуальную роль и блокировку из БД.
 public class SessionRefreshFilter extends OncePerRequestFilter {
     private final UserDetailsService users;
     public SessionRefreshFilter(UserDetailsService users) { this.users=users; }

@@ -17,7 +17,6 @@ public class StoreSupport {
         if(principal==null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,"Войдите в аккаунт");
         return accounts.current(principal.getName()).id;
     }
-    // Все изменения корзины, желаемого и покупки одного клиента выполняются последовательно.
     public int lockUser(Principal principal) {
         int id=user(principal);
         if(Boolean.TRUE.equals(db.queryForObject("SELECT blocked FROM users WHERE user_id=? FOR UPDATE",Boolean.class,id)))

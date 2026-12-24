@@ -17,7 +17,6 @@ import ru.steam.store.StoreSupport;
 public class MediaController {
     private final JdbcTemplate db;
     public MediaController(JdbcTemplate db) { this.db=db; }
-    // Разрешаем только ссылки на изображения, а не произвольные схемы URL.
     public static String imageUrl(String url,boolean required) {
         String value=url==null?"":url.trim();
         if(value.isEmpty()&&!required) return null;
@@ -27,7 +26,6 @@ public class MediaController {
     }
     @PostMapping public Map<String,String> upload(@RequestParam("file") MultipartFile file) throws IOException {
         if(file.isEmpty() || file.getSize()>5*1024*1024) throw StoreSupport.bad("Размер изображения — до 5 МБ");
-        // Считываем размеры перед декодированием и сохраняем как безопасное PNG.
         try(var stream=ImageIO.createImageInputStream(file.getInputStream())) {
             if(stream==null) throw StoreSupport.bad("Не удалось открыть изображение");
             Iterator<ImageReader> readers=ImageIO.getImageReaders(stream);

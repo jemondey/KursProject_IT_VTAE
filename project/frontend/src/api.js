@@ -1,4 +1,3 @@
-// Все запросы идут через один адрес /api; браузер хранит сессионную cookie.
 export async function api(path, options = {}) {
   const method = options.method || 'GET';
   const headers = { ...options.headers };

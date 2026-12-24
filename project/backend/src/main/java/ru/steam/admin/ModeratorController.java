@@ -44,7 +44,6 @@ public class ModeratorController {
     public Map<String,Object> create(@RequestBody GameForm f) { return save(new Game(),f); }
     @PutMapping("/games/{id}") @Transactional
     public Map<String,Object> edit(@PathVariable int id,@RequestBody GameForm f) {
-        // Блокировка согласована с покупкой, чтобы не менять игру во время оформления.
         db.queryForList("SELECT game_id FROM games WHERE game_id=? FOR UPDATE",id);
         return save(find(id),f);
     }

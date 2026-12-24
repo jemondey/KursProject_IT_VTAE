@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { api } from './api';
 import { Cover, Price } from './Catalog';
 
-// Выбираем до пяти разных игр из опубликованного каталога.
 export function chooseGames(games, random = Math.random) {
   const copy = [...games];
   for (let i = copy.length - 1; i > 0; i--) {
